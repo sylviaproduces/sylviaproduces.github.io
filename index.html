@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sylvia Produces is a Nevada-based producer with major-tech operations experience.">
   <meta name="theme-color" content="#F7F2EA">
-  <title>Sylvia Produces — Production & Operations</title>
+  <title>Sylvia Produces — Production &amp; Operations</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Shared page styling is maintained in styles.css; page behavior and shared header/footer rendering are in main.js. -->
   <link rel="stylesheet" href="styles.css">
 </head>
+<!-- data-page and data-base provide page identity and base-path context to the site scripts. -->
 <body id="top" data-page="home" data-base="">
+  <!-- main.js renders the shared site navigation into this header placeholder. -->
   <header class="site-header" data-site-header></header>
   <main>
+    <!-- Homepage introduction. The portrait element's existing fallback is assets/images/sylvia.webp; data-hero-image is populated from content.js site.heroMedia. Disney-related media selection is controlled in disney-media.js. -->
     <section class="hero">
       <div class="hero__copy reveal is-visible">
         <p class="eyebrow hero__eyebrow"><span aria-hidden="true">✦</span> Sylvia Produces · Nevada · California</p>
@@ -25,6 +29,7 @@
       </div>
     </section>
 
+    <!-- Case-study cards are generated into data-case-grid from content.js; the noscript message is the fallback when scripts are unavailable. -->
     <section class="section" id="work">
       <div class="section-head section-head--portfolio reveal"><h2><span>01</span> Work / Case Study</h2></div>
       <div class="work-grid" data-case-grid>
@@ -37,12 +42,15 @@
       <div class="work-grid" data-post-grid></div>
     </section>-->
 
+    <!-- Latest project cards are generated into data-project-grid from content.js. -->
     <section class="section section--yellow" id="projects">
       <div class="section-head section-head--portfolio reveal"><h2><span>03</span> Latest Projects</h2></div>
       <div class="work-grid" data-project-grid></div>
     </section>
   </main>
+  <!-- main.js renders the shared site footer into this placeholder. -->
   <footer class="site-footer" data-site-footer></footer>
+  <!-- Main client-side entry point; section appearance and responsive layout are defined in styles.css. -->
   <script type="module" src="main.js"></script>
 </body>
 </html>

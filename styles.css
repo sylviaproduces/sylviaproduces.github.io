@@ -395,3 +395,23 @@ body[data-page="disney-case"] .site-header { border-bottom: 0; color: #101f54; b
   .case-placeholder--impact { grid-template-columns: 1fr; }
   .case-contact__actions { align-items: flex-start; flex-direction: column; }
 }
+
+/* Disney media slots: src/alt/fit/position are edited in disney-media.js.
+   Keep screenshots uncropped by default; uploaded images retain their own ratio. */
+.case-study__media-slot { display: grid; width: 100%; min-width: 0; }
+.case-study__hero-visual > .case-study__media-slot { min-height: inherit; }
+.case-study__media-slot > .case-study__uploaded-image { width: 100%; height: auto; align-self: center; }
+.case-study__uploaded-image { display: block; max-width: 100%; }
+
+/* Home uses the exact same identity drawing / image as the Disney hero.
+   Container units scale its labels and shapes to card width, not viewport width. */
+.disney-card-media { display: grid; container-type: inline-size; overflow: hidden; background: linear-gradient(115deg, #f5ea85 0%, #d9ed9f 47%, #a9c577 100%); }
+.disney-card-media > .case-study__uploaded-image { width: 100%; height: 100%; min-height: 0; }
+.disney-card-media .case-placeholder--identity { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(.4rem, 3cqw, 1.2rem); padding: clamp(.75rem, 5cqw, 2rem); }
+.disney-card-media .case-placeholder__legacy,
+.disney-card-media .case-placeholder__unified { min-width: 0; min-height: 0; gap: clamp(.4rem, 3cqw, 1rem); padding: clamp(.5rem, 3cqw, 1.3rem); border-radius: 10px; }
+.disney-card-media .case-placeholder__legacy > span,
+.disney-card-media .case-placeholder__unified > span { font-size: clamp(.42rem, 2.1cqw, .72rem); letter-spacing: .06em; text-align: center; }
+.disney-card-media .case-placeholder__legacy i { width: clamp(20px, 9cqw, 44px); }
+.disney-card-media .case-placeholder__unified i { width: clamp(34px, 16cqw, 76px); }
+.disney-card-media .case-placeholder__arrow { transform: none; font-size: clamp(2rem, 10cqw, 4rem); }

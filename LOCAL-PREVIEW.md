@@ -1,32 +1,38 @@
 # Local preview — Sylvia Produces
 
-The `sylvia-produces-local-preview.zip` download contains the full static site plus a local-only `package.json` and Node server.
+Use Node.js 18 or later. This site has no dependencies to install.
 
-## Requirements
+## From a GitHub clone or extracted project
 
-- [Node.js](https://nodejs.org/) **18 or later**
-- No `npm install` command is required. The preview uses Node’s built-in modules only.
+Open a terminal in the project root (the folder containing `index.html`, `content.js`, and `scripts/`), then run:
 
-## Start locally
+```bash
+node scripts/build-pages.mjs
+node scripts/local-server.mjs
+```
 
-1. Extract `sylvia-produces-local-preview.zip`.
-2. Open a terminal inside the extracted `sylvia-produces-local-preview` folder.
-3. Run:
+Open `http://localhost:3000`. Press Ctrl+C to stop. Using a web server is necessary for browser ES-module imports; don't preview by double-clicking HTML files.
 
-   ```bash
-   npm run build
-   npm start
-   ```
+If the local-only `package.json` is available, `npm run build` and `npm start` are equivalent. `npm run preview` builds and starts in one command. That package file is intentionally ignored by Git per the prior request, so the direct Node commands are the reliable option after a fresh clone. No `npm install` is needed either way.
 
-4. Open [http://localhost:3000](http://localhost:3000).
-5. Press `Ctrl+C` in the terminal to stop the preview server.
+## Host and port options
 
-Alternatively, use `npm run preview` to build and start the server in one command.
+The development server listens on `0.0.0.0:3000` by default so the Manus preview can reach it. On your computer, use `HOST=127.0.0.1 node scripts/local-server.mjs` if you only want loopback access. Use this server for development only, never as a public production server.
 
-If port 3000 is already in use, run `PORT=3001 npm start` and open `http://localhost:3001` instead.
+If port 3000 is occupied, stop the other process or choose another port locally:
 
-## Before GitHub Pages deployment
+```bash
+PORT=3001 node scripts/local-server.mjs
+```
 
-The local preview `package.json` is intentionally listed in `.gitignore`, so it does **not** get committed to the GitHub Pages repository. GitHub Pages only needs the static site files: HTML, CSS, JavaScript, generated detail-page folders, and `assets/`.
+Then open `http://localhost:3001`. In Windows PowerShell, set the variable first with `$env:PORT = "3001"`, then run the server command.
 
-After validating locally, commit the website files to the root of your GitHub Pages branch and configure GitHub Pages to deploy from that branch’s `/(root)` directory.
+## Images and builds
+
+Disney image settings are in `disney-media.js`; uploads belong in `assets/images/disney/`. See `MEDIA-GUIDE.md` for every slot and source location. Run the build after changing image settings to update the static Disney HTML too. The authored story is protected from regeneration.
+
+To run the persistent regression checks, use `node --test tests/*.test.mjs`.
+
+## Before deployment
+
+Commit the updated HTML, CSS, browser JavaScript, image files, and `.nojekyll` at the root of the GitHub Pages publishing branch. Include regenerated detail pages after content edits. GitHub Pages serves these files directly and does not need `package.json`, Node, or the development server.

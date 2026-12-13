@@ -7,11 +7,15 @@
   <meta name="theme-color" content="#FFFFFF">
   <title>About Sylvia Okafor — Sylvia Produces</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Shared page styling is maintained in styles.css; main.js supplies shared site chrome and client-side behavior. -->
   <link rel="stylesheet" href="styles.css">
 </head>
+<!-- data-page and data-base identify this page and provide base-path context to site scripts. -->
 <body id="top" data-page="about" data-base="">
+  <!-- main.js renders the shared site navigation into this header placeholder. -->
   <header class="site-header" data-site-header></header>
   <main class="about-page">
+    <!-- Nameplate and top portraits are authored in this HTML: assets/images/sylvia.webp and assets/images/Syl-Selfie.jpg. -->
     <section class="about-nameplate">
       <div class="about-nameplate__title reveal is-visible">
         <p class="eyebrow">About</p>
@@ -24,6 +28,7 @@
       </div>
     </section>
 
+    <!-- Introductory profile copy is static HTML; presentation is handled by styles.css. -->
     <section class="about-introduction">
       <p class="about-label reveal">A little about me</p>
       <div class="about-introduction__copy reveal">
@@ -33,6 +38,7 @@
       </div>
     </section>
 
+    <!-- Professional experience entries and accomplishments are maintained directly in this HTML. -->
     <section class="about-record">
       <p class="about-label reveal">Experience</p>
       <div class="about-record__list">
@@ -64,6 +70,7 @@
       </div>
     </section>-->
 
+    <!-- Education details are maintained directly in this HTML. -->
     <section class="about-record about-record--education">
       <p class="about-label reveal">Education</p>
       <div class="about-record__list">
@@ -71,6 +78,7 @@
       </div>
     </section>
 
+    <!-- Gallery tiles are generated from content.js aboutGallery into the data-about-gallery container. -->
     <section class="about-gallery" id="about-gallery" aria-labelledby="about-gallery-title">
       <!--<div class="about-gallery__header reveal">
         <p class="about-label" id="about-gallery-title">Photo roll</p>
@@ -81,7 +89,9 @@
       </div>
     </section>
   </main>
+  <!-- main.js renders the shared site footer into this placeholder. -->
   <footer class="site-footer" data-site-footer></footer>
+  <!-- Main client-side entry point; section appearance and responsive layout are defined in styles.css. -->
   <script type="module" src="main.js"></script>
 </body>
 </html>

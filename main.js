@@ -1,5 +1,13 @@
+/**
+ * Shared browser enhancements. content.js owns cards/copy/gallery/portrait;
+ * disney-media.js owns Disney images and fallback drawings; styles.css owns
+ * layout and animation. HTML files load this as type="module" over HTTP.
+ */
 import { site, aboutGallery, projects, caseStudies, posts, findBySlug, featuredCases, featuredPosts } from "./content.js";
+import { renderDisneyMedia, renderDisneyPlaceholder } from "./disney-media.js";
 
+// data-base is empty on Home/About and "../../" on nested detail pages.
+// Data paths are project-root-relative so GitHub Pages subdirectories work.
 const body = document.body;
 const base = body.dataset.base || "";
 const isPreview = window.location.hostname.endsWith("manus.computer");
@@ -7,8 +15,16 @@ const escapeHtml = (value = "") => String(value).replace(/[&<>'"]/g, (char) => (
 const route = (path) => `${base}${path}`;
 const imageSource = (media) => (isPreview && media.previewSrc ? media.previewSrc : route(media.src || ""));
 
+/** Render content.js media: art = CSS drawing (no image file), image/gif = src,
+ * embed = trusted raw embedHtml only. Disney uses the same manifest/renderer as
+ * the case-study hero. Optional previewSrc applies only in Manus preview.
+ */
 function artMedia(media, className = "") {
   if (!media) return "";
+  if (media.type === "disney") {
+    const slot = media.slot || "hero";
+    return `<div class="disney-card-media ${className}" data-disney-media="${escapeHtml(slot)}">${renderDisneyMedia(slot, base)}</div>`;
+  }
   if (media.type === "embed") {
     return `<div class="media-embed ${className}">${media.embedHtml || "<p>Add trusted HTML embed code in content.js.</p>"}</div>`;
   }
@@ -19,6 +35,10 @@ function artMedia(media, className = "") {
   return `<figure class="media-image ${kind} ${className}"><img src="${escapeHtml(imageSource(media))}" alt="${escapeHtml(media.alt || "Portfolio media")}" loading="lazy"></figure>`;
 }
 
+/** Fill shared header/footer hooks. Logo: assets/logo.svg; footer copy/socials:
+ * content.js site. Desktop and mobile navigation share one list. Footer orbit
+ * artwork is CSS, not a source image; copyright year updates automatically.
+ */
 function chrome() {
   const header = document.querySelector("[data-site-header]");
   const footer = document.querySelector("[data-site-footer]");
@@ -51,6 +71,7 @@ function chrome() {
     <div class="footer__bottom"><span>© ${new Date().getFullYear()} Sylvia Produces</span><a href="#top">Back to top ↑</a></div>`;
 }
 
+// Build one linked homepage card from its content.js record and media settings.
 function card(item, type) {
   const href = route(item.path);
   return `<article class="work-card reveal reveal--card">
@@ -64,6 +85,8 @@ function card(item, type) {
   </article>`;
 }
 
+// Populate only the collection hooks present on this HTML page.
+// data-limit="all" bypasses the first-three helpers exported by content.js.
 function renderCollections() {
   const caseGrid = document.querySelector("[data-case-grid]");
   const projectGrid = document.querySelector("[data-project-grid]");
@@ -73,16 +96,23 @@ function renderCollections() {
   if (postGrid) postGrid.innerHTML = (body.dataset.limit === "all" ? posts : featuredPosts()).map((item) => card(item, "article")).join("");
 }
 
+// Eight square About photos: content.js aboutGallery -> assets/images/about-gallery/.
+// The two top portraits are authored directly in about.html, not in this gallery.
 function renderAboutGallery() {
   const gallery = document.querySelector("[data-about-gallery]");
   if (!gallery) return;
   gallery.innerHTML = aboutGallery.map((item, index) => `<figure class="about-gallery__item about-gallery__item--${index + 1}"><img src="${escapeHtml(route(item.src))}" alt="${escapeHtml(item.alt)}" loading="lazy"><figcaption>${escapeHtml(item.label)}</figcaption></figure>`).join("");
 }
 
+// Convert [label, value] pairs into the generated detail page's sidebar facts.
 function factList(facts = []) {
   return `<dl class="facts">${facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>`;
 }
 
+/** Enhance generated detail pages using data-detail-type and data-slug.
+ * Their initial readable HTML comes from scripts/build-pages.mjs. Disney has
+ * NO data-detail-root hook, so this function never replaces its authored story.
+ */
 function renderDetail() {
   const root = document.querySelector("[data-detail-root]");
   if (!root) return;
@@ -107,6 +137,28 @@ function renderDetail() {
   </article>`;
 }
 
+/** Refresh Disney wrappers from disney-media.js, leaving story/captions intact.
+ * A missing or misspelled upload falls back to the original drawing. Fix its src
+ * in the manifest when the browser console reports a failed image load.
+ */
+function setupDisneyMedia() {
+  document.querySelectorAll("[data-disney-media]").forEach((container) => {
+    const slot = container.dataset.disneyMedia;
+    const eager = body.dataset.page === "disney-case" && slot === "hero";
+    container.innerHTML = renderDisneyMedia(slot, base, { eager });
+    const image = container.querySelector("img");
+    if (!image) return;
+    const showFallback = () => {
+      console.warn(`Disney ${slot} image could not load. Check its src in disney-media.js.`);
+      container.innerHTML = renderDisneyPlaceholder(slot);
+    };
+    image.addEventListener("error", showFallback, { once: true });
+    // A cached failed request may finish before the listener is attached.
+    if (image.complete && image.naturalWidth === 0) showFallback();
+  });
+}
+
+// Mobile overlay: update ARIA state, lock background scrolling, and support Escape.
 function setupMenu() {
   const button = document.querySelector(".menu-button");
   const menu = document.querySelector(".menu-overlay");
@@ -123,6 +175,8 @@ function setupMenu() {
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") setOpen(false); });
 }
 
+// Reveal each .reveal once on entering the viewport. Reduced-motion users see
+// everything at once; reveal distance/timing is defined in styles.css.
 function setupReveals() {
   const items = document.querySelectorAll(".reveal");
   if (!items.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((item) => item.classList.add("is-visible")); return; }
@@ -130,6 +184,8 @@ function setupReveals() {
   items.forEach((item) => observer.observe(item));
 }
 
+// Homepage portrait, NOT Disney hero: content.js site.heroMedia.
+// The initial image fallback and visible hero text are authored in index.html.
 function setupHeroMedia() {
   const heroImage = document.querySelector("[data-hero-image]");
   if (!heroImage) return;
@@ -137,23 +193,27 @@ function setupHeroMedia() {
   heroImage.alt = site.heroMedia.alt;
 }
 
+// One Disney TOC serves desktop and mobile through CSS. Both Discovery content
+// sections highlight the same Discovery link; leadership remains inside The MVP.
 function setupCaseStudyNavigation() {
   const toc = document.querySelector("[data-case-toc]");
   const sections = [...document.querySelectorAll("[data-case-section]")];
   if (!toc || !sections.length) return;
   const links = [...toc.querySelectorAll('a[href^="#"]')];
-  const setActive = (id) => links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`));
+  const setActive = (id) => links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${id === "discovery" ? "challenge" : id}`));
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) setActive(entry.target.id);
   }), { rootMargin: "-22% 0px -66% 0px", threshold: 0.01 });
   sections.forEach((section) => observer.observe(section));
 }
 
+// Render first; bind interactions/observers only after their elements exist.
 chrome();
 setupHeroMedia();
 renderCollections();
 renderAboutGallery();
 renderDetail();
+setupDisneyMedia();
 setupMenu();
 setupReveals();
 setupCaseStudyNavigation();

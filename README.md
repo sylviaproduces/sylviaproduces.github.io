@@ -1,103 +1,58 @@
 # Sylvia Produces
 
-A **dependency-free, GitHub Pages-ready** portfolio for Sylvia. It uses only HTML, CSS, JavaScript, and committed assets—no server, form service, framework, or build dependency.
+A dependency-free portfolio using plain HTML, CSS, ES-module JavaScript, and committed assets. Production is static on GitHub Pages: no framework, database, runtime upload service, or Node server is required.
 
-## Local preview
+## Start a local preview
 
-Download and extract `sylvia-produces-local-preview.zip` before running the local preview. Its local-only `package.json` and Node server are intentionally excluded from the GitHub Pages repository.
-
-```bash
-npm run build
-npm run start
-```
-
-Then open [http://localhost:3000](http://localhost:3000). `npm run build` is a Node script that turns the central content configuration into static, linkable case-study and blog pages. It does not download or install anything. See `LOCAL-PREVIEW.md` inside the ZIP for the complete setup and port-conflict instructions.
-
-## Publish on GitHub Pages
-
-1. Push this folder to the **root of the repository’s publishing branch** (typically `main`).
-2. On GitHub, go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose the branch and the **/(root)** folder, then save.
-5. Wait for GitHub Pages to report the site URL.
-
-All navigation uses relative paths, so the site works whether it is published at `username.github.io/repository-name/` or at a custom domain.
-
-## Edit content
-
-Most ongoing edits happen in **`content.js`**:
-
-- `projects` controls independent project pages.
-- `caseStudies` controls work/case-study cards and detail pages.
-- `posts` controls the writing cards on Home and full blog posts.
-- `site` controls the hero text, email, location, and social links.
-
-After adding, removing, or changing a record’s `slug` or `path`, run this from the extracted local-preview bundle:
+With Node.js 18 or later, run these commands from the project root. No dependency install is needed, and these direct commands work even when the local-only `package.json` is absent:
 
 ```bash
-npm run build
+node scripts/build-pages.mjs
+node scripts/local-server.mjs
 ```
 
-Commit the updated generated folders and `manus-routes.json` along with `content.js`.
+Open `http://localhost:3000`. Press Ctrl+C to stop. If `package.json` is present, `npm run build` and `npm start` are equivalent. See `LOCAL-PREVIEW.md` for setup and port options. Use an HTTP server rather than opening HTML with `file://`, because browsers restrict ES-module imports from local files.
 
-### Add a case study
+## Edit copy and media
 
-1. Copy one object in `caseStudies` inside `content.js`.
-2. Give it a unique `slug` and a unique `path`, such as `case-studies/new-project/`.
-3. Update title, copy, facts, sections, outcomes, and media.
-4. Run `npm run build`.
+**For Disney images, start with [MEDIA-GUIDE.md](MEDIA-GUIDE.md).** Upload images to `assets/images/disney/`, then set the matching `src` and `alt` in `disney-media.js`. Its `hero` slot controls both the homepage card and case-study hero. Empty sources retain the existing illustrated placeholders. There is no separate source-image file for the current hero: it is HTML/CSS artwork.
 
-Do the same with `projects` or `posts` to create project and blog pages.
+`content.js` controls homepage cards and ordinary project/case-study/blog detail records. Add a unique `slug` and `path` when creating a record, update its copy and `media`, then rebuild. Ordinary media supports `image`, `gif`, trusted HTML `embed`, or CSS `art`. Paths are project-root-relative, such as `assets/images/my-photo.webp`. Keep the Disney card's special `type: "disney", slot: "hero"` setting to preserve synchronization.
 
-## Add or replace media
+The dedicated Disney story is authored in `case-studies/media-operations-disney/index.html`, not generated from its older `content.js` sections. The build only refreshes marked media blocks in this page. Keep their start/end comments and `data-disney-media` hooks intact. All supplied story copy, TBDs, hidden visual briefs, and section navigation remain in the authored HTML.
 
-Every item has a `media` object. The shared renderer supports three media modes:
+Homepage hero text lives in `index.html`; its portrait is selected by `content.js` → `site.heroMedia`. About copy and both top photos (`sylvia.webp` and `Syl-Selfie.jpg`) live in `about.html`. The eight square gallery photos are configured in `content.js` → `aboutGallery`, pointing to `assets/images/about-gallery/about-1.jpg` through `about-8.jpg`. `site` also supplies shared footer location/social links. Comments in each HTML/JavaScript file explain these boundaries.
 
-```js
-// Static image
-media: {
-  type: "image",
-  src: "assets/images/my-photo.jpg",
-  alt: "Describe the image for screen-reader users"
-}
+After changing source data or media, rebuild and commit the updated HTML with the data and assets. Browser JavaScript reflects data edits immediately; the build also refreshes readable static detail-page content. To run the media/build regression checks:
 
-// Animated GIF
-media: {
-  type: "gif",
-  src: "assets/images/process-loop.gif",
-  alt: "A looping production process diagram"
-}
-
-// Trusted raw HTML embed, such as a Vimeo, YouTube, or Spline iframe
-media: {
-  type: "embed",
-  embedHtml: '<iframe title="Behind the scenes" src="https://example.com/embed" loading="lazy" allowfullscreen></iframe>'
-}
+```bash
+node --test tests/*.test.mjs
 ```
 
-Only paste embed code from sources you trust. It is inserted directly into the page by design. Keep media files inside `assets/images/` and use paths relative to the site root, as shown above.
+## Source map
 
-The default editorial artboards are CSS artwork, not stock imagery. Replace them at any time with the image/GIF/embed objects above. The home and About-page SVG illustrations live in `assets/images/` and can also be swapped.
-
-The supplied Sylvia portrait is saved at `assets/images/sylvia.webp` and is selected as the current homepage hero media in `content.js`. The About-page header pairs that portrait with `assets/images/about-collage.svg`; replace the second artwork file when a second approved photo is available.
-
-### Update the About-page photo gallery
-
-The About page includes eight editable gallery slots. Replace the files in `assets/images/about-gallery/` with your images and update the matching `src` and `alt` fields in `aboutGallery` inside `content.js`. The gallery is static for GitHub Pages: image changes are made by replacing the files in the repository, not by a public-facing upload form.
-
-## File map
-
-| Path | Purpose |
+| File or folder | Purpose |
 | --- | --- |
-| `index.html` | Home page, including selected work, writing, and project sections |
-| `about.html` | About page |
-| `content.js` | Central content studio |
-| `main.js` | Shared navigation, cards, detail templates, menus, and motion |
-| `styles.css` | Visual system and responsive layout |
-| `scripts/build-pages.mjs` | Produces static detail pages from `content.js` |
-| `manus-routes.json` | Route manifest for the development environment |
-| `assets/` | Logo, favicon, and replaceable visuals |
+| `index.html` | Authored homepage shell, hero copy/portrait fallback, collection hooks; writing section currently commented out as supplied |
+| `about.html` | Authored biography, experience, education, two top photos, gallery hook |
+| `404.html` | Standalone not-found page |
+| `content.js` | Card/detail records, homepage portrait, gallery and shared site settings |
+| `disney-media.js` | All nine Disney image slots and original fallback illustrations |
+| `case-studies/media-operations-disney/index.html` | Authored long-form Disney story and marked static media blocks |
+| Other `case-studies/`, `projects/`, `blog/` pages | Generated HTML: edit their records in `content.js`, then rebuild |
+| `main.js` | Shared header/footer, cards, detail enhancement, media, menus, gallery, reveals and Disney TOC |
+| `styles.css` | Shared/responsive styles and code-drawn artwork |
+| `scripts/build-pages.mjs` | Generates ordinary detail pages; protects Disney story and refreshes its media |
+| `scripts/build-static.mjs` | Optional managed-hosting export to ignored `dist/`; GitHub Pages still uses root files |
+| `scripts/local-server.mjs` | Development-only static HTTP server |
+| `tests/` | Node built-in regression tests for shared media and build preservation |
+| `assets/` | Committed logos and photos; `assets/images/disney/` accepts replacement uploads |
+| `MEDIA-GUIDE.md` | Complete image-source inventory and GitHub upload/edit instructions |
+| `manus-routes.json` | Generated route index for the Manus preview, not a GitHub Pages router |
+| `app.config.ts` | Manus project branding, separate from site logo `assets/logo.svg` |
 
-## Accessibility notes
+## GitHub Pages deployment
 
-The site has semantic landmarks, keyboard-operable navigation, visible focus states, responsive layouts, descriptive image fields, and `prefers-reduced-motion` support. Test any third-party embed for keyboard access and provide a meaningful `title` attribute.
+Commit the static site at the root of your publishing branch, usually `main`. In GitHub, open **Settings → Pages → Deploy from a branch**, select that branch and **/(root)**, then save. Relative links support repository subpaths as well as user sites/custom domains. `.nojekyll` keeps the plain static deployment predictable.
+
+No build needs to run on GitHub Pages because generated HTML is committed. When editing locally, run the build before committing. The local `package.json` remains ignored as previously requested; the direct Node commands above still work from a fresh clone. See `README-GITHUB-PAGES.md` for the deployment checklist.

@@ -11,3 +11,6 @@
 
 # Manus files
 /manus-routes.json
+
+# Optional static export for managed hosting; GitHub Pages uses root files.
+/dist/
