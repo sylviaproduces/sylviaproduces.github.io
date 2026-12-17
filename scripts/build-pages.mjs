@@ -129,7 +129,9 @@ function refreshDisneyMedia() {
 // Protect/refresh the custom Disney page BEFORE generating any other files.
 refreshDisneyMedia();
 projects.forEach((record) => writeRoute(record, 'project'));
-const generatedCases = caseStudies.filter((record) => record.slug !== disneySlug);
+// The Score is also authored by hand; never generate over it.
+const authoredSlugs = [disneySlug, 'feature-film-the-score'];
+const generatedCases = caseStudies.filter((record) => !authoredSlugs.includes(record.slug));
 generatedCases.forEach((record) => writeRoute(record, 'case'));
 posts.forEach((record) => writeRoute(record, 'post'));
 

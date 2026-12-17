@@ -93,24 +93,13 @@ export const caseStudies = [
     path: "case-studies/feature-film-the-score/",
     title: "Feature Film Production – The Score",
     shortTitle: "The Score",
-    eyebrow: "Feature film · production systems",
-    summary: "A production framework that gives a developing feature film a confident route from creative intent to set day.",
+    eyebrow: "Feature film · producer and co-writer",
+    summary: "An action feature taken from script to distributor delivery for under $50K, about 10% under budget.",
     year: "2026",
     role: "Producer",
-    tags: ["Feature film", "Planning", "Creative ops"],
-    media: { type: "art", theme: "film", label: "Coral and yellow cinematic storyboard collage" },
-    intro: "The Score is a feature-film production case study demonstrating Sylvia’s approach to unifying narrative, logistics, resources, and collaborators in one production-ready operating system.",
-    facts: [
-      ["Scope", "Development through pre-production"],
-      ["Focus", "Narrative-to-logistics translation"],
-      ["Format", "Feature film"]
-    ],
-    sections: [
-      { heading: "Context", body: "Feature work thrives when creative decisions are documented early enough to guide practical choices—locations, department needs, cost ranges, and schedule patterns." },
-      { heading: "Approach", body: "I built a clear story-to-production map: tracked script assumptions, consolidated department questions, created a decision cadence, and translated creative beats into early operational requirements." },
-      { heading: "Result", body: "Placeholder for public case-study material: add production stills, a calendar excerpt, credits, a trailer, or a fully approved production story here." }
-    ],
-    outcomes: ["Story-to-production map", "Department planning packets", "Milestone-driven pre-production cadence"]
+    tags: ["Feature film", "Production", "Delivery"],
+    // Page body is authored in case-studies/feature-film-the-score/index.html.
+    media: { type: "image", src: "assets/images/the-score/safehouse.jpg", alt: "Ensemble scene from The Score" }
   },
   {
     slug: "technology-operations-microsoft",
