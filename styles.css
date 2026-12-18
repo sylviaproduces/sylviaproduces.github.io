@@ -456,3 +456,9 @@ body[data-page="score-case"] .site-header { border-bottom: 0; color: #101f54; ba
   .case-study__section ol.score-machine, .score-figure--pair { grid-template-columns: 1fr; }
   .score-incident dl div { grid-template-columns: 1fr; gap: .2rem; }
 }
+
+.score-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.8rem; }
+.score-people article { padding: 1.2rem; border-radius: 10px; background: #f4f4e8; }
+.case-study__section .score-people h3 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.case-study__section .score-people p { margin: 0 0 .7rem; font-size: .92rem; line-height: 1.55; }
+@media (max-width: 560px) { .score-people { grid-template-columns: 1fr; } }
