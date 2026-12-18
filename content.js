@@ -95,7 +95,7 @@ export const caseStudies = [
     title: "Feature Film Production – The Score",
     shortTitle: "The Score",
     eyebrow: "Feature film · producer and co-writer",
-    summary: "An action feature taken from script to distributor delivery for under $50K, about 10% under budget.",
+    summary: "An action feature taken from script to distributor delivery for 10% under budget.",
     year: "2026",
     role: "Producer",
     tags: ["Feature film", "Production", "Delivery"],
@@ -108,7 +108,7 @@ export const caseStudies = [
     <li><i>3</i><b>Post</b><small>Edit · color · VFX · ADR</small></li>
     <li><i>4</i><b>Delivery</b><small>Distributor-ready</small></li>
   </ol>
-  <p class="machine__result">Under $50K · 10% under budget · no injuries</p>
+  <p class="machine__result">10% under budget · no injuries</p>
 </div>` }
   },
   {
