@@ -66,6 +66,28 @@ export const projects = [
 // presentation; Disney's hero slot is provided by the shared disney-media.js module.
 export const caseStudies = [
   {
+    slug: "feature-film-the-score",
+    path: "case-studies/feature-film-the-score/",
+    title: "Feature Film Production – The Score",
+    shortTitle: "The Score",
+    eyebrow: "Feature film · producer and co-writer",
+    summary: "An action feature taken from script to distributor delivery for 10% under budget.",
+    year: "2026",
+    role: "Producer",
+    tags: ["Feature film", "Production", "Delivery"],
+    // Page body is authored in case-studies/feature-film-the-score/index.html.
+    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of The Score's four production stages, from pre-production to delivery, with the result: under $50K, 14 shoot days, no injuries">
+  <span class="machine__title">The Score · script to delivery</span>
+  <ol>
+    <li><i>1</i><b>Pre-production</b><small>Script · rights · budget</small></li>
+    <li><i>2</i><b>Production</b><small>14 days · 23 cast · 18 crew</small></li>
+    <li><i>3</i><b>Post</b><small>Edit · color · VFX · ADR</small></li>
+    <li><i>4</i><b>Delivery</b><small>Distributor-ready</small></li>
+  </ol>
+  <p class="machine__result">10% under budget · no injuries</p>
+</div>` }
+  },
+  {
     slug: "media-operations-disney",
     path: "case-studies/media-operations-disney/",
     title: "Tech Operations @ Disney",
@@ -88,28 +110,6 @@ export const caseStudies = [
       { heading: "Result", body: "Placeholder for approved results: add project types, service-level improvements, process diagrams, or a public-facing reflection on media delivery work." }
     ],
     outcomes: ["Clear creative intake", "Partner-facing delivery signals", "Exception-aware handoff process"]
-  },
-  {
-    slug: "feature-film-the-score",
-    path: "case-studies/feature-film-the-score/",
-    title: "Feature Film Production – The Score",
-    shortTitle: "The Score",
-    eyebrow: "Feature film · producer and co-writer",
-    summary: "An action feature taken from script to distributor delivery for 10% under budget.",
-    year: "2026",
-    role: "Producer",
-    tags: ["Feature film", "Production", "Delivery"],
-    // Page body is authored in case-studies/feature-film-the-score/index.html.
-    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of The Score's four production stages, from pre-production to delivery, with the result: under $50K, 14 shoot days, no injuries">
-  <span class="machine__title">The Score · script to delivery</span>
-  <ol>
-    <li><i>1</i><b>Pre-production</b><small>Script · rights · budget</small></li>
-    <li><i>2</i><b>Production</b><small>14 days · 23 cast · 18 crew</small></li>
-    <li><i>3</i><b>Post</b><small>Edit · color · VFX · ADR</small></li>
-    <li><i>4</i><b>Delivery</b><small>Distributor-ready</small></li>
-  </ol>
-  <p class="machine__result">10% under budget · no injuries</p>
-</div>` }
   },
   {
     slug: "technology-operations-microsoft",
