@@ -73,14 +73,18 @@ function chrome() {
 
 // Build one linked homepage card from its content.js record and media settings.
 function card(item, type) {
-  const href = route(item.path);
+  // Projects carry an external url: open it in a new tab instead of a page on this site.
+  const external = Boolean(item.url);
+  const href = external ? item.url : route(item.path);
+  const linkAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+  const label = external ? `Visit ${escapeHtml(item.title)} (opens in a new tab)` : `Read ${escapeHtml(item.title)}`;
   return `<article class="work-card reveal reveal--card">
-    <a href="${href}" class="work-card__link" aria-label="Read ${escapeHtml(item.title)}">
+    <a href="${escapeHtml(href)}"${linkAttrs} class="work-card__link" aria-label="${label}">
       ${artMedia(item.media, "work-card__media")}
       <div class="work-card__meta"><span>${escapeHtml(item.eyebrow || item.category || type)}</span><span>${escapeHtml(item.year || item.date || "")}</span></div>
       <h3>${escapeHtml(item.title)}</h3>
       <p>${escapeHtml(item.summary || item.deck || "")}</p>
-      <span class="read-link">View ${type} <b>↗</b></span>
+      <span class="read-link">${external ? "Visit" : "View"} ${type} <b>↗</b></span>
     </a>
   </article>`;
 }

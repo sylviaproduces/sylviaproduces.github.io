@@ -19,7 +19,7 @@ mkdirSync(output, { recursive: true });
 for (const entry of [
   'index.html', 'about.html', '404.html', 'styles.css',
   'content.js', 'disney-media.js', 'main.js', '.nojekyll',
-  'manus-routes.json', 'assets', 'case-studies', 'projects', 'blog'
+  'manus-routes.json', 'assets', 'case-studies', 'blog'
 ]) {
   cpSync(join(root, entry), join(output, entry), { recursive: true });
 }

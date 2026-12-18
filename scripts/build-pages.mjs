@@ -128,7 +128,7 @@ function refreshDisneyMedia() {
 
 // Protect/refresh the custom Disney page BEFORE generating any other files.
 refreshDisneyMedia();
-projects.forEach((record) => writeRoute(record, 'project'));
+// Projects are external links on the homepage; they have no pages on this site.
 // The Score is also authored by hand; never generate over it.
 const authoredSlugs = [disneySlug, 'feature-film-the-score'];
 const generatedCases = caseStudies.filter((record) => !authoredSlugs.includes(record.slug));
@@ -140,9 +140,8 @@ posts.forEach((record) => writeRoute(record, 'post'));
 const routes = [
   { path: '/', title: 'Home' },
   { path: '/about.html', title: 'About' },
-  ...projects.map(({ path, title }) => ({ path: `/${path}`, title })),
   ...caseStudies.map(({ path, title }) => ({ path: `/${path}`, title })),
   ...posts.map(({ path, title }) => ({ path: `/${path}`, title }))
 ];
 writeFileSync(join(process.cwd(), 'manus-routes.json'), `${JSON.stringify({ routes }, null, 2)}\n`);
-console.log(`Generated ${projects.length + generatedCases.length + posts.length} detail pages, refreshed ${Object.keys(disneyMedia).length} Disney media slots, and wrote manus-routes.json.`);
+console.log(`Generated ${generatedCases.length + posts.length} detail pages, refreshed ${Object.keys(disneyMedia).length} Disney media slots, and wrote manus-routes.json.`);

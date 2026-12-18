@@ -93,7 +93,7 @@ test('builds preserve the authored Disney page and comments, and are repeatable'
     build(folder);
     assert.equal(readFileSync(join(folder, disneyPath), 'utf8'), once);
     const routes = JSON.parse(readFileSync(join(folder, 'manus-routes.json'), 'utf8')).routes;
-    assert.equal(routes.length, 9);
+    assert.equal(routes.length, 8);
     for (const route of routes) {
       if (!route.path.endsWith('/') || route.path === '/') continue;
       const page = readFileSync(join(folder, route.path.slice(1), 'index.html'), 'utf8');

@@ -43,21 +43,22 @@ export const aboutGallery = [
 export const projects = [
   {
     slug: "the-score",
-    path: "projects/the-score/",
+    // External link: homepage cards open this URL; there is no detail page on this site.
+    url: "https://watchthescoremovie.com/",
     title: "The Score",
     eyebrow: "Feature film · in development",
     summary: "A character-led feature film shaped from first table read through the production plan.",
     year: "2026",
-    role: "Producer",
-    tags: ["Development", "Budgeting", "Crew build"],
-    media: { type: "art", theme: "score", label: "A cinematic production planning collage" },
-    intro: "The Score is a feature-film placeholder built to demonstrate how Sylvia approaches development: turning an emotional creative premise into an actionable plan for people, schedule, money, and momentum.",
-    sections: [
-      { heading: "The brief", body: "Build a production foundation that protects the creative heart of a story while making collaboration simple for a growing team." },
-      { heading: "My role", body: "I organize development notes, shape budgets and workflow assumptions, maintain decision records, and create a single source of truth for collaborators." },
-      { heading: "What comes next", body: "Placeholder: add trailer embeds, a visual treatment, festival strategy, credits, or a private screening link here." }
-    ],
-    outcomes: ["Creative brief and versioning system", "Production roadmap across development milestones", "Crew and vendor planning framework"]
+    media: { type: "art", theme: "score", label: "A cinematic production planning collage" }
+  },
+  {
+    slug: "the-shepherds-media",
+    url: "https://www.youtube.com/@theshepherdsmedia",
+    title: "The Shepherds Media",
+    eyebrow: "YouTube channel · faith & community",
+    summary: "A Christian YouTube channel with daily Bible studies, encouragement and community support.",
+    year: "",
+    media: { type: "art", theme: "calm", label: "The Shepherds Media on YouTube" }
   }
 ];
 
@@ -99,7 +100,16 @@ export const caseStudies = [
     role: "Producer",
     tags: ["Feature film", "Production", "Delivery"],
     // Page body is authored in case-studies/feature-film-the-score/index.html.
-    media: { type: "image", src: "assets/images/the-score/safehouse.jpg", alt: "Ensemble scene from The Score" }
+    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of The Score's four production stages, from pre-production to delivery, with the result: under $50K, 14 shoot days, no injuries">
+  <span class="machine__title">The Score · script to delivery</span>
+  <ol>
+    <li><i>1</i><b>Pre-production</b><small>Script · rights · budget</small></li>
+    <li><i>2</i><b>Production</b><small>14 days · 23 cast · 18 crew</small></li>
+    <li><i>3</i><b>Post</b><small>Edit · color · VFX · ADR</small></li>
+    <li><i>4</i><b>Delivery</b><small>Distributor-ready</small></li>
+  </ol>
+  <p class="machine__result">Under $50K · 10% under budget · no injuries</p>
+</div>` }
   },
   {
     slug: "technology-operations-microsoft",
