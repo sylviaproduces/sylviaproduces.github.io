@@ -46,8 +46,8 @@ export const projects = [
     // External link: homepage cards open this URL; there is no detail page on this site.
     url: "https://watchthescoremovie.com/",
     title: "The Score",
-    eyebrow: "Feature film · in development",
-    summary: "A character-led feature film shaped from first table read through the production plan.",
+    eyebrow: "Feature film · Tubi",
+    summary: "A character-led feature film I shaped from script through distribution.",
     year: "2026",
     media: { type: "art", theme: "score", label: "A cinematic production planning collage" }
   },
@@ -56,7 +56,7 @@ export const projects = [
     url: "https://www.youtube.com/@theshepherdsmedia",
     title: "The Shepherds Media",
     eyebrow: "YouTube channel · faith & community",
-    summary: "A Christian YouTube channel with daily Bible studies, encouragement and community support.",
+    summary: "A Christian YouTube channel I run with automation, and community support.",
     year: "",
     media: { type: "art", theme: "calm", label: "The Shepherds Media on YouTube" }
   }
