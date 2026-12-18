@@ -49,7 +49,7 @@ export const projects = [
     eyebrow: "Feature film · Tubi",
     summary: "A character-led feature film I shaped from script through distribution.",
     year: "2026",
-    media: { type: "art", theme: "score", label: "A cinematic production planning collage" }
+    media: { type: "image", src: "assets/images/the-score/thumbnail.jpg", alt: "The Score key art: two close-up faces above a night view of Las Vegas" }
   },
   {
     slug: "the-shepherds-media",
@@ -58,7 +58,7 @@ export const projects = [
     eyebrow: "YouTube channel · faith & community",
     summary: "A Christian YouTube channel I run with automation, and community support.",
     year: "",
-    media: { type: "art", theme: "calm", label: "The Shepherds Media on YouTube" }
+    media: { type: "image", src: "assets/images/projects/shepherds-media.jpg", alt: "Screenshot of The Shepherds Media YouTube channel page" }
   }
 ];
 
