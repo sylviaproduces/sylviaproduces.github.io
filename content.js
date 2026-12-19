@@ -147,7 +147,7 @@ export const posts = [
     title: "Film Quality Control",
     deck: "The tools matter—but shared context, naming conventions, and an honest decision log matter more.",
     date: "Python",
-    category: "Operations notes",
+    category: "Post-Production Scripts",
     readTime: "5 min read",
     media: { type: "art", theme: "notes", label: "Yellow and lavender tools collage" }
   },
@@ -158,7 +158,7 @@ export const posts = [
     title: "VFX Social Media Renders",
     deck: "A decision can be documented without being treated like it is permanent. Here is the distinction I keep making.",
     date: "Python",
-    category: "Producer’s notebook",
+    category: "Social Media Scripts",
     readTime: "4 min read",
     media: { type: "art", theme: "change", label: "Coral and cream production schedule collage" }
   },
@@ -169,7 +169,7 @@ export const posts = [
     title: "Website Monitor",
     deck: "The best documents do not only explain what happens next. They lower the temperature in the room.",
     date: "HTML, CSS, JS",
-    category: "Set systems",
+    category: "Static Website",
     readTime: "3 min read",
     media: { type: "art", theme: "calm", label: "Blue and moss green call sheet collage" }
   }
