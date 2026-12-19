@@ -143,7 +143,7 @@ export const posts = [
   {
     slug: "the-producers-technical-toolkit",
     url: "https://github.com/sylviaproduces/hollywood-quality-control",
-    linkLabel: "Open Codebase",
+    linkLabel: "See Code",
     title: "Film Quality Control",
     deck: "The tools matter—but shared context, naming conventions, and an honest decision log matter more.",
     date: "Python",
@@ -154,7 +154,7 @@ export const posts = [
   {
     slug: "how-i-plan-for-creative-change",
     url: "https://github.com/sylviaproduces/social-media-renders",
-    linkLabel: "Open Codebase",
+    linkLabel: "See Code",
     title: "VFX Social Media Renders",
     deck: "A decision can be documented without being treated like it is permanent. Here is the distinction I keep making.",
     date: "Python",
@@ -165,7 +165,7 @@ export const posts = [
   {
     slug: "building-calm-into-the-call-sheet",
     url: "https://github.com/sylviaproduces/website-monitor",
-    linkLabel: "Open Codebase",
+    linkLabel: "See Code",
     title: "Website Monitor",
     deck: "The best documents do not only explain what happens next. They lower the temperature in the room.",
     date: "HTML, CSS, JS",
