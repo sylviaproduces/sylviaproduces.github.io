@@ -92,7 +92,7 @@ export const caseStudies = [
     path: "case-studies/media-operations-disney/",
     title: "Tech Operations @ Disney",
     shortTitle: "Disney Identity",
-    eyebrow: "Disney Identity · operations program",
+    eyebrow: "Disney Identity · operations",
     summary: "Unifying Disney’s Digital Identity: Migrating 250+ Experiences to One SDK",
     year: "2024-2026",
     role: "Senior Operations Program Manager",
