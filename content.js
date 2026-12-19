@@ -142,7 +142,7 @@ export const posts = [
   {
     slug: "the-producers-technical-toolkit",
     url: "https://github.com/sylviaproduces/hollywood-quality-control",
-    title: "Hollywood Quality Control",
+    title: "Film Quality Control",
     deck: "The tools matter—but shared context, naming conventions, and an honest decision log matter more.",
     date: "Python",
     category: "Operations notes",
