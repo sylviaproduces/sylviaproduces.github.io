@@ -84,7 +84,7 @@ function card(item, type) {
       <div class="work-card__meta"><span>${escapeHtml(item.eyebrow || item.category || type)}</span><span>${escapeHtml(item.year || item.date || "")}</span></div>
       <h3>${escapeHtml(item.title)}</h3>
       <p>${escapeHtml(item.summary || item.deck || "")}</p>
-      <span class="read-link">${external ? "Visit" : "View"} ${type} <b>↗</b></span>
+      <span class="read-link">${escapeHtml(item.linkLabel || `${external ? "Visit" : "View"} ${type}`)} <b>↗</b></span>
     </a>
   </article>`;
 }
