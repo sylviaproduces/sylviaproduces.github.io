@@ -55,7 +55,7 @@ export const projects = [
     slug: "the-shepherds-media",
     url: "https://www.youtube.com/@theshepherdsmedia",
     title: "The Shepherds Media",
-    eyebrow: "YouTube channel · faith & community",
+    eyebrow: "Social Media · YouTube",
     summary: "A Christian YouTube channel I run with automation, and community support.",
     year: "",
     media: { type: "image", src: "assets/images/projects/shepherds-media.jpg", alt: "Screenshot of The Shepherds Media YouTube channel page" }
