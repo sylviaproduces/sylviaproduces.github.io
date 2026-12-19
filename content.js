@@ -142,9 +142,9 @@ export const posts = [
   {
     slug: "the-producers-technical-toolkit",
     url: "https://github.com/sylviaproduces/hollywood-quality-control",
-    title: "The producer’s technical toolkit is mostly about trust",
+    title: "Hollywood Quality Control",
     deck: "The tools matter—but shared context, naming conventions, and an honest decision log matter more.",
-    date: "May 28, 2026",
+    date: "Python",
     category: "Operations notes",
     readTime: "5 min read",
     media: { type: "art", theme: "notes", label: "Yellow and lavender tools collage" }
@@ -152,9 +152,9 @@ export const posts = [
   {
     slug: "how-i-plan-for-creative-change",
     url: "https://github.com/sylviaproduces/social-media-renders",
-    title: "How I plan for creative change without freezing the work",
+    title: "VFX Social Media Renders",
     deck: "A decision can be documented without being treated like it is permanent. Here is the distinction I keep making.",
-    date: "April 18, 2026",
+    date: "Python",
     category: "Producer’s notebook",
     readTime: "4 min read",
     media: { type: "art", theme: "change", label: "Coral and cream production schedule collage" }
@@ -162,9 +162,9 @@ export const posts = [
   {
     slug: "building-calm-into-the-call-sheet",
     url: "https://github.com/sylviaproduces/website-monitor",
-    title: "Building calm into the call sheet",
+    title: "Website Monitor",
     deck: "The best documents do not only explain what happens next. They lower the temperature in the room.",
-    date: "March 09, 2026",
+    date: "HTML, CSS, JS",
     category: "Set systems",
     readTime: "3 min read",
     media: { type: "art", theme: "calm", label: "Blue and moss green call sheet collage" }
