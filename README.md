@@ -39,7 +39,8 @@ node --test tests/*.test.mjs
 | `content.js` | Card/detail records, homepage portrait, gallery and shared site settings |
 | `disney-media.js` | All nine Disney image slots and original fallback illustrations |
 | `case-studies/media-operations-disney/index.html` | Authored long-form Disney story and marked static media blocks |
-| Other `case-studies/`, `blog/` pages | Generated HTML: edit their records in `content.js`, then rebuild |
+| Other `case-studies/` pages | Generated HTML: edit their records in `content.js`, then rebuild |
+| Homepage writing cards | External links only (`posts` in `content.js`, each with a `url`); no pages are generated for them |
 | Homepage "See The Results" projects | External links only (`projects` in `content.js`, each with a `url`); no pages are generated for them |
 | `main.js` | Shared header/footer, cards, detail enhancement, media, menus, gallery, reveals and Disney TOC |
 | `styles.css` | Shared/responsive styles and code-drawn artwork |

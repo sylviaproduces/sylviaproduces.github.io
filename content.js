@@ -137,52 +137,37 @@ export const caseStudies = [
   }
 ];
 
-// Blog post records; body is an ordered set of paragraphs and media selects the post artwork.
+// Writing cards link to external URLs (GitHub repos); no pages are generated for them on this site.
 export const posts = [
   {
     slug: "the-producers-technical-toolkit",
-    path: "blog/the-producers-technical-toolkit/",
+    url: "https://github.com/sylviaproduces/hollywood-quality-control",
     title: "The producer’s technical toolkit is mostly about trust",
     deck: "The tools matter—but shared context, naming conventions, and an honest decision log matter more.",
     date: "May 28, 2026",
     category: "Operations notes",
     readTime: "5 min read",
-    media: { type: "art", theme: "notes", label: "Yellow and lavender tools collage" },
-    body: [
-      "A good production system does not ask everyone to become a systems person. It quietly gives every collaborator the information they need at the moment they need it.",
-      "My starting point is always a shared source of truth, a short list of working agreements, and an intentionally small decision record. The technology follows the people—not the other way around.",
-      "This is placeholder copy. Replace it with a behind-the-scenes note, a toolkit list, or a field guide to the operations choices that keep a project moving."
-    ]
+    media: { type: "art", theme: "notes", label: "Yellow and lavender tools collage" }
   },
   {
     slug: "how-i-plan-for-creative-change",
-    path: "blog/how-i-plan-for-creative-change/",
+    url: "https://github.com/sylviaproduces/social-media-renders",
     title: "How I plan for creative change without freezing the work",
     deck: "A decision can be documented without being treated like it is permanent. Here is the distinction I keep making.",
     date: "April 18, 2026",
     category: "Producer’s notebook",
     readTime: "4 min read",
-    media: { type: "art", theme: "change", label: "Coral and cream production schedule collage" },
-    body: [
-      "Plans are most useful when they create a safe place for new information. A schedule, budget, or creative brief should be specific enough to guide a next move—and flexible enough to be revised in daylight.",
-      "I use change notes to separate what has shifted from why it shifted. That small practice protects the team from quiet scope drift and lets better ideas enter the room.",
-      "This is placeholder copy. Expand it with a lesson from production, a planning template, or a before-and-after process story."
-    ]
+    media: { type: "art", theme: "change", label: "Coral and cream production schedule collage" }
   },
   {
     slug: "building-calm-into-the-call-sheet",
-    path: "blog/building-calm-into-the-call-sheet/",
+    url: "https://github.com/sylviaproduces/website-monitor",
     title: "Building calm into the call sheet",
     deck: "The best documents do not only explain what happens next. They lower the temperature in the room.",
     date: "March 09, 2026",
     category: "Set systems",
     readTime: "3 min read",
-    media: { type: "art", theme: "calm", label: "Blue and moss green call sheet collage" },
-    body: [
-      "A call sheet is an invitation to show up prepared. Clear language, hierarchy, and a few thoughtful anticipatory notes can remove dozens of small moments of uncertainty.",
-      "In every field, operational artifacts are part of the experience. The same care that shapes the creative work should show up in the document someone scans at 6 a.m.",
-      "This is placeholder copy. Replace it with a personal essay, practical checklist, or annotated document walkthrough."
-    ]
+    media: { type: "art", theme: "calm", label: "Blue and moss green call sheet collage" }
   }
 ];
 

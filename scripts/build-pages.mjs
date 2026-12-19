@@ -133,15 +133,14 @@ refreshDisneyMedia();
 const authoredSlugs = [disneySlug, 'feature-film-the-score'];
 const generatedCases = caseStudies.filter((record) => !authoredSlugs.includes(record.slug));
 generatedCases.forEach((record) => writeRoute(record, 'case'));
-posts.forEach((record) => writeRoute(record, 'post'));
+// Writing cards are external links; they have no pages on this site.
 
 // Preview route index only; not a client router and not needed by GitHub Pages.
 // Include the authored Disney route even though its body is not generated.
 const routes = [
   { path: '/', title: 'Home' },
   { path: '/about.html', title: 'About' },
-  ...caseStudies.map(({ path, title }) => ({ path: `/${path}`, title })),
-  ...posts.map(({ path, title }) => ({ path: `/${path}`, title }))
+  ...caseStudies.map(({ path, title }) => ({ path: `/${path}`, title }))
 ];
 writeFileSync(join(process.cwd(), 'manus-routes.json'), `${JSON.stringify({ routes }, null, 2)}\n`);
-console.log(`Generated ${generatedCases.length + posts.length} detail pages, refreshed ${Object.keys(disneyMedia).length} Disney media slots, and wrote manus-routes.json.`);
+console.log(`Generated ${generatedCases.length} detail pages, refreshed ${Object.keys(disneyMedia).length} Disney media slots, and wrote manus-routes.json.`);
