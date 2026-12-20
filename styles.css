@@ -433,6 +433,9 @@ body[data-page="score-case"] .site-header { border-bottom: 0; color: #101f54; ba
 .score-stats div { display: flex; flex-direction: column; padding: 1.1rem; border-radius: 10px; background: #f4f4e8; }
 .score-stats dt { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
 .score-stats dd { margin: .5rem 0 0; font-size: .8rem; }
+.score-stats--wide { display: flex; flex-wrap: wrap; width: 100%; }
+.score-stats--wide div { flex: 1 1 11rem; padding: 1.4rem 1.5rem; }
+.score-stats--wide dt { white-space: nowrap; }
 .case-study__section ol.score-machine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: 0; margin: 2rem 0 0; list-style: none; }
 .case-study__section .score-machine li { display: flex; flex-direction: column; gap: .45rem; padding: 1.2rem; border: 1.5px solid #101f54; border-radius: 10px; }
 .case-study__section .score-machine li::before { content: none; }
