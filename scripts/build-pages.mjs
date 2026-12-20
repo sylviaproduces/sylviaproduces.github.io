@@ -130,7 +130,7 @@ function refreshDisneyMedia() {
 refreshDisneyMedia();
 // Projects are external links on the homepage; they have no pages on this site.
 // The Score is also authored by hand; never generate over it.
-const authoredSlugs = [disneySlug, 'feature-film-the-score'];
+const authoredSlugs = [disneySlug, 'feature-film-the-score', 'operations-shepherds-media'];
 const generatedCases = caseStudies.filter((record) => !authoredSlugs.includes(record.slug));
 generatedCases.forEach((record) => writeRoute(record, 'case'));
 // Writing cards are external links; they have no pages on this site.

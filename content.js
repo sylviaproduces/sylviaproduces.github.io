@@ -112,28 +112,26 @@ export const caseStudies = [
     outcomes: ["Clear creative intake", "Partner-facing delivery signals", "Exception-aware handoff process"]
   },
   {
-    slug: "technology-operations-microsoft",
-    path: "case-studies/technology-operations-microsoft/",
-    title: "Technology Operations @ Microsoft",
-    shortTitle: "Microsoft ops",
-    eyebrow: "Technology operations · enterprise scale",
-    summary: "Bringing clarity, cadence, and cross-functional care to a high-velocity technology operations practice.",
-    year: "2024–2026",
-    role: "Operations Producer",
-    tags: ["Program ops", "Systems", "Stakeholders"],
-    media: { type: "art", theme: "microsoft", label: "Lavender and blue operations dashboard collage" },
-    intro: "This placeholder case study shows how Sylvia translates complex operational work into shared routines that are human, measurable, and easy to sustain.",
-    facts: [
-      ["Scope", "Cross-functional operating rhythm"],
-      ["Focus", "Decision velocity & documentation"],
-      ["Format", "Enterprise program operations"]
-    ],
-    sections: [
-      { heading: "Context", body: "Teams need room to move quickly without losing the decisions, dependencies, and follow-through that make collaboration dependable. The challenge was to create a clear operating rhythm without piling on process." },
-      { heading: "Approach", body: "I mapped recurring moments, named lightweight owners, designed shareable decision logs, and turned updates into concise visual artifacts. Each change was introduced as a prototype, then tuned with the people closest to the work." },
-      { heading: "Result", body: "Placeholder for approved outcomes: add measurable operating improvements, a before-and-after workflow, or a link to a presentation once it is cleared for publication." }
-    ],
-    outcomes: ["Weekly operating rhythm", "Decision and dependency tracking", "Reusable briefing templates"]
+    slug: "operations-shepherds-media",
+    path: "case-studies/operations-shepherds-media/",
+    title: "Operations @ The Shepherds Media",
+    shortTitle: "Shepherds Media ops",
+    eyebrow: "Media operations · faceless content engine",
+    summary: "A faceless, AI-assisted content engine: 3 videos a day on 1-2 hours of work a week.",
+    year: "2025-2026",
+    role: "Studio Producer & Operator",
+    tags: ["Media operations", "Automation", "Content engine"],
+    // Page body is authored in case-studies/operations-shepherds-media/index.html.
+    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of the Shepherds Media content engine: research, script, voice and build, with the result: 3 videos a day on 1 to 2 hours a week">
+  <span class="machine__title">The Shepherds Media · content engine</span>
+  <ol>
+    <li><i>1</i><b>Research</b><small>AI agents · b-roll</small></li>
+    <li><i>2</i><b>Script</b><small>Titles · hashtags</small></li>
+    <li><i>3</i><b>Voice</b><small>AI voiceover</small></li>
+    <li><i>4</i><b>Build</b><small>Python · publish</small></li>
+  </ol>
+  <p class="machine__result">3 videos a day · 1-2 hrs a week</p>
+</div>` }
   }
 ];
 
