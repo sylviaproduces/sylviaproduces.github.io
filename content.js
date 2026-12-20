@@ -66,6 +66,28 @@ export const projects = [
 // presentation; Disney's hero slot is provided by the shared disney-media.js module.
 export const caseStudies = [
   {
+    slug: "operations-shepherds-media",
+    path: "case-studies/operations-shepherds-media/",
+    title: "Operations @ The Shepherds Media",
+    shortTitle: "Shepherds Media ops",
+    eyebrow: "Media operations · faceless content engine",
+    summary: "A faceless, AI-assisted content engine: 3 videos a day on 1-2 hours of work a week.",
+    year: "2025-2026",
+    role: "Studio Producer & Operator",
+    tags: ["Media operations", "Automation", "Content engine"],
+    // Page body is authored in case-studies/operations-shepherds-media/index.html.
+    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of the Shepherds Media content engine: research, script, voice and build, with the result: 3 videos a day on 1 to 2 hours a week">
+  <span class="machine__title">The Shepherds Media · content engine</span>
+  <ol>
+    <li><i>1</i><b>Research</b><small>AI agents · b-roll</small></li>
+    <li><i>2</i><b>Script</b><small>Titles · hashtags</small></li>
+    <li><i>3</i><b>Voice</b><small>AI voiceover</small></li>
+    <li><i>4</i><b>Build</b><small>Python · publish</small></li>
+  </ol>
+  <p class="machine__result">3 videos a day · 1-2 hrs a week</p>
+</div>` }
+  },
+  {
     slug: "feature-film-the-score",
     path: "case-studies/feature-film-the-score/",
     title: "Feature Film Production – The Score",
@@ -110,28 +132,6 @@ export const caseStudies = [
       { heading: "Result", body: "Placeholder for approved results: add project types, service-level improvements, process diagrams, or a public-facing reflection on media delivery work." }
     ],
     outcomes: ["Clear creative intake", "Partner-facing delivery signals", "Exception-aware handoff process"]
-  },
-  {
-    slug: "operations-shepherds-media",
-    path: "case-studies/operations-shepherds-media/",
-    title: "Operations @ The Shepherds Media",
-    shortTitle: "Shepherds Media ops",
-    eyebrow: "Media operations · faceless content engine",
-    summary: "A faceless, AI-assisted content engine: 3 videos a day on 1-2 hours of work a week.",
-    year: "2025-2026",
-    role: "Studio Producer & Operator",
-    tags: ["Media operations", "Automation", "Content engine"],
-    // Page body is authored in case-studies/operations-shepherds-media/index.html.
-    media: { type: "embed", embedHtml: `<div class="case-placeholder case-placeholder--machine" role="img" aria-label="Diagram of the Shepherds Media content engine: research, script, voice and build, with the result: 3 videos a day on 1 to 2 hours a week">
-  <span class="machine__title">The Shepherds Media · content engine</span>
-  <ol>
-    <li><i>1</i><b>Research</b><small>AI agents · b-roll</small></li>
-    <li><i>2</i><b>Script</b><small>Titles · hashtags</small></li>
-    <li><i>3</i><b>Voice</b><small>AI voiceover</small></li>
-    <li><i>4</i><b>Build</b><small>Python · publish</small></li>
-  </ol>
-  <p class="machine__result">3 videos a day · 1-2 hrs a week</p>
-</div>` }
   }
 ];
 
