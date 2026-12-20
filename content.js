@@ -71,7 +71,7 @@ export const caseStudies = [
     title: "Feature Film Production – The Score",
     shortTitle: "The Score",
     eyebrow: "Feature film · producer and co-writer",
-    summary: "An action feature taken from script to distributor delivery for 10% under budget.",
+    summary: "An action feature taken from script to distributor delivery with limited budget.",
     year: "2026",
     role: "Producer",
     tags: ["Feature film", "Production", "Delivery"],
