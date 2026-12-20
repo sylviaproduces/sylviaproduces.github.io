@@ -103,7 +103,7 @@ body[data-page="home"] .work-card:nth-child(2),
 body[data-page="home"] .work-card:nth-child(3) { grid-column: auto; margin: 0; }
 body[data-page="home"] .work-card__media { height: clamp(215px, 22vw, 345px); }
 body[data-page="home"] .work-card h3 { color: #08155a; font-family: var(--sans); font-size: clamp(1.15rem, 1.7vw, 1.7rem); font-weight: 650; line-height: 1.03; letter-spacing: -.045em; }
-body[data-page="home"] .work-card p { max-width: 36ch; font-size: .86rem; line-height: 1.42; }
+body[data-page="home"] .work-card p { max-width: none; font-size: .86rem; line-height: 1.42; }
 body[data-page="home"] .section-action { margin: clamp(1.8rem, 3vw, 2.8rem) 0 0; }
 body[data-page="home"] .site-footer .footer__grid { grid-template-columns: 1.4fr .7fr .7fr; }
 
