@@ -149,7 +149,7 @@ export const posts = [
     date: "Python",
     category: "Post-Production Scripts",
     readTime: "5 min read",
-    media: { type: "art", theme: "notes", label: "Yellow and lavender tools collage" }
+    media: { type: "image", src: "assets/images/repos/film-quality-control.svg", alt: "A film frame, audio waveform and a QC report with every check passed" }
   },
   {
     slug: "how-i-plan-for-creative-change",
@@ -160,7 +160,7 @@ export const posts = [
     date: "Python",
     category: "Social Media Scripts",
     readTime: "4 min read",
-    media: { type: "art", theme: "change", label: "Coral and cream production schedule collage" }
+    media: { type: "image", src: "assets/images/repos/vfx-social-media-renders.svg", alt: "One widescreen VFX frame fanning out into vertical, square and portrait social media renders" }
   },
   {
     slug: "building-calm-into-the-call-sheet",
@@ -171,7 +171,7 @@ export const posts = [
     date: "HTML, CSS, JS",
     category: "Static Website",
     readTime: "3 min read",
-    media: { type: "art", theme: "calm", label: "Blue and moss green call sheet collage" }
+    media: { type: "image", src: "assets/images/repos/website-monitor.svg", alt: "A browser window listing websites with status checks and a health summary" }
   }
 ];
 
