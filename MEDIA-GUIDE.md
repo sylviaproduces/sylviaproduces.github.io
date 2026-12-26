@@ -85,3 +85,7 @@ Run the build and commit the generated HTML alongside the updated data and image
 The Disney story is authored directly in `case-studies/media-operations-disney/index.html`. Its homepage title/summary/date are in the Disney record in `content.js`. Keep the `disney-media:...:start/end` comments and `data-disney-media` wrappers in the Disney HTML: the build and browser use them to target only the visuals. Original image briefs remain in hidden figure captions.
 
 Other detail pages under `case-studies/` are generated from `content.js`. Change their text/data there, not in generated HTML. Explanatory HTML comments are part of `scripts/build-pages.mjs`, so they survive rebuilding. `main.js` handles shared navigation/footer, cards, media, menus, reveals, and section highlighting. `scripts/local-server.mjs` serves files for development only; GitHub Pages needs no Node server.
+
+## Smaller copies of large photos
+
+The portrait (`sylvia.webp`), selfie (`Syl-Selfie.jpg`) and The Score banner (`the-score/banner.jpg`) have smaller copies beside them (for example `sylvia-360.webp`), listed in each image's `srcset`. Browsers usually load those copies instead of the original. When you replace one of these photos, replace its copies too, or delete its `srcset` and `sizes` (in the HTML, and in `content.js` → `site.heroMedia` for the portrait).

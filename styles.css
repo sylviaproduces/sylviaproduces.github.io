@@ -34,8 +34,8 @@ button { color: inherit; font: inherit; }
 .menu-button i::after { transform: translateY(5px); }
 .menu-is-open .menu-button i { transform: rotate(45deg); }
 .menu-is-open .menu-button i::after { transform: rotate(-90deg); }
-.menu-overlay { position: fixed; inset: 0; z-index: 15; display: grid; grid-template-rows: auto 1fr auto; padding: 7rem var(--pad) var(--pad); color: var(--paper); background: var(--ink); clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.77,0,.18,1); pointer-events: none; }
-.menu-is-open .menu-overlay { clip-path: inset(0 0 0 0); pointer-events: auto; }
+.menu-overlay { position: fixed; inset: 0; z-index: 15; display: grid; grid-template-rows: auto 1fr auto; padding: 7rem var(--pad) var(--pad); color: var(--paper); background: var(--ink); clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.77,0,.18,1), visibility 0s linear .5s; visibility: hidden; pointer-events: none; }
+.menu-is-open .menu-overlay { clip-path: inset(0 0 0 0); visibility: visible; transition-delay: 0s; pointer-events: auto; }
 .menu-overlay__top { display: flex; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid rgba(247,242,234,.4); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
 .menu-overlay__links { display: grid; align-content: center; }
 .menu-overlay__links a { display: flex; align-items: baseline; gap: 1rem; width: fit-content; text-decoration: none; font: clamp(3.7rem, 10vw, 9rem)/.88 var(--display); letter-spacing: -.08em; transition: color .2s ease, transform .2s ease; }
@@ -66,7 +66,13 @@ button { color: inherit; font: inherit; }
 .work-card { grid-column: span 4; min-width: 0; }
 .work-card:nth-child(2) { grid-column: span 5; margin-top: clamp(2rem, 7vw, 7rem); }
 .work-card:nth-child(3) { grid-column: span 3; margin-top: clamp(6rem, 11vw, 12rem); }
-.work-card__link { display: block; text-decoration: none; }
+.work-card { position: relative; }
+.work-card__link { display: block; min-height: 24px; text-decoration: none; }
+/* The title link is stretched so the whole card stays clickable. */
+.work-card__link::after { position: absolute; inset: 0; z-index: 1; content: ''; }
+.work-card__link:focus-visible { outline: none; }
+.work-card__link:focus-visible::after { outline: 3px solid var(--coral); outline-offset: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .work-card__media { height: clamp(270px, 30vw, 460px); border: var(--border); }
 figure.work-card__media { margin: 0; overflow: hidden; }
 figure.work-card__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -75,7 +81,7 @@ figure.work-card__media img { width: 100%; height: 100%; object-fit: cover; }
 .work-card__meta { display: flex; justify-content: space-between; gap: .6rem; margin-top: .7rem; font-size: .63rem; font-weight: 760; letter-spacing: .06em; text-transform: uppercase; }
 .read-link { display: inline-flex; gap: .4rem; align-items: center; padding-bottom: .15rem; border-bottom: 1px solid; font-size: .7rem; font-weight: 780; letter-spacing: .06em; text-transform: uppercase; }
 .read-link b { transition: transform .2s ease; }
-.work-card__link:hover .read-link b { transform: translate(3px,-3px); }
+.work-card:hover .read-link b { transform: translate(3px,-3px); }
 
 /* Homepage: a calm, hierarchy-led editorial grid inspired by the reference rhythm. */
 body[data-page="home"] .site-header { min-height: 78px; border-bottom: 0; background: #fff; }
@@ -96,7 +102,7 @@ body[data-page="home"] .section--sky,
 body[data-page="home"] .section--yellow { background: #fff; }
 body[data-page="home"] .section-head { display: block; margin-bottom: clamp(1.8rem, 3vw, 3rem); }
 body[data-page="home"] .section-head--portfolio h2 { max-width: none; margin: 0; color: #08155a; font: 500 clamp(1.05rem, 1.45vw, 1.35rem)/1.1 var(--sans); letter-spacing: -.035em; }
-body[data-page="home"] .section-head--portfolio h2 span { display: inline-block; min-width: 2.3rem; color: #6d7898; font-size: .72em; font-weight: 500; letter-spacing: 0; }
+body[data-page="home"] .section-head--portfolio h2 span { display: inline-block; min-width: 2.3rem; color: #5f6989; font-size: .72em; font-weight: 500; letter-spacing: 0; }
 body[data-page="home"] .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: clamp(1.4rem, 2.1vw, 2.5rem); }
 body[data-page="home"] .work-card,
 body[data-page="home"] .work-card:nth-child(2),
@@ -208,7 +214,7 @@ body[data-page="about"] .site-header { border-bottom: 0; background: #fff; }
 .button { display: inline-block; margin-top: 2rem; padding: .7rem 1rem; border: var(--border); background: var(--paper); text-decoration: none; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 
 .site-footer { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 8rem) var(--pad) 1.5rem; color: var(--paper); background: var(--moss); }
-.footer__orbit { position: absolute; top: -3.4rem; right: -2rem; display: grid; place-items: center; width: min(42vw, 450px); aspect-ratio: 1; border: var(--border); border-radius: 50%; color: var(--ink); background: var(--yellow); transform: rotate(14deg); }
+.footer__orbit { position: absolute; top: -3.4rem; right: -2rem; display: grid; place-items: center; width: min(28vw, 340px); aspect-ratio: 1; border: var(--border); border-radius: 50%; color: var(--ink); background: var(--yellow); transform: rotate(14deg); }
 .footer__orbit span { display: block; max-width: 13ch; font: clamp(1.2rem, 2.2vw, 2rem)/1 var(--display); text-align: center; }
 .footer__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr .7fr .7fr; gap: 2rem; max-width: 1080px; }
 .footer__grid p { margin: 0; }
@@ -317,7 +323,7 @@ body[data-page="disney-case"] .site-header { border-bottom: 0; color: #101f54; b
 .case-study__summary ul, .case-study__summary p { padding: 0; margin: 0; color: #59668b; font-size: .86rem; line-height: 1.55; list-style: none; }
 .case-study__summary li + li { margin-top: .62rem; }
 .case-study__section { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2.4rem); padding: clamp(3.4rem, 7vw, 6.5rem) 0 0; scroll-margin-top: 1.5rem; }
-.case-study__kicker { padding-top: .7rem; margin: 0; color: #7e8bb0; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+.case-study__kicker { padding-top: .7rem; margin: 0; color: #647196; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
 .case-study__section h2 { max-width: 18ch; margin: 0 0 1.7rem; font: 500 clamp(2.25rem, 4.1vw, 4.15rem)/.91 var(--sans); letter-spacing: -.075em; }
 .case-study__section h3 { margin: clamp(2.25rem, 5vw, 4.2rem) 0 .85rem; font: 650 clamp(1.2rem, 1.8vw, 1.6rem)/1.05 var(--sans); letter-spacing: -.045em; }
 .case-study__section p { max-width: 62ch; margin: 0 0 1.05rem; font-size: clamp(.97rem, 1.23vw, 1.08rem); line-height: 1.65; }
@@ -329,7 +335,7 @@ body[data-page="disney-case"] .site-header { border-bottom: 0; color: #101f54; b
 .case-study__visual .case-placeholder { min-height: clamp(240px, 34vw, 430px); }
 .case-placeholder--journey { grid-template-columns: 1fr auto auto auto 1fr; place-items: center; gap: 1rem; padding: 2rem; background: linear-gradient(135deg, #d9ed9f, #b8dff0); }
 .case-placeholder--journey span, .case-placeholder--journey b { padding: .9rem 1rem; border: 1.5px solid #101f54; border-radius: 999px; background: #fff; font-size: .78rem; text-align: center; }
-.case-placeholder--journey b { color: #fff; background: #ff6b5f; }
+.case-placeholder--journey b { color: var(--ink); background: #ff6b5f; }
 .case-placeholder--journey i { width: clamp(1.4rem, 4vw, 3.5rem); height: 1.5px; background: #101f54; }
 .case-placeholder--cohorts { grid-template-columns: repeat(3, 1fr); align-items: end; gap: 1rem; padding: 2rem; background: #f4ecb2; }
 .case-placeholder--cohorts span { display: grid; min-height: 42%; padding: 1rem; align-content: center; border: 1.5px solid #101f54; border-radius: 8px 8px 0 0; background: #ffb4a7; font-size: clamp(.76rem, 1.2vw, .98rem); font-weight: 800; line-height: 1.2; text-align: center; }
@@ -445,7 +451,7 @@ body[data-page="score-case"] .site-header { border-bottom: 0; color: #101f54; ba
 .score-machine em { margin-top: auto; padding-top: .6rem; border-top: 1px solid #dce1eb; color: #59668b; font-size: .82rem; }
 .score-incident { margin-top: 1.5rem; padding: clamp(1.2rem, 3vw, 1.8rem); border-radius: 10px; background: #f4f4e8; }
 .case-study__section .score-incident h3 { margin: .3rem 0 1.1rem; }
-.case-study__section .score-incident__tag { margin: 0; color: #647196; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.case-study__section .score-incident__tag { margin: 0; color: #59668b; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .score-incident dl { display: grid; gap: .8rem; margin: 0; }
 .score-incident dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; }
 .score-incident dt { font-size: .8rem; font-weight: 800; }
@@ -477,3 +483,7 @@ body[data-page="home"] .media-embed.work-card__media { height: auto; min-height:
 .case-placeholder--machine li b { font-size: .82rem; }
 .case-placeholder--machine li small { margin-left: auto; color: #4a5a86; font-size: .68rem; text-align: right; }
 .machine__result { margin: 0; padding: .38rem .7rem; border-radius: 10px; color: #faf17d; background: #101f54; font-size: .7rem; font-weight: 800; text-align: center; }
+
+/* Tap targets: standalone links are at least 24px tall (WCAG 2.2, 2.5.8). */
+.nav a, .footer__links a, .footer__bottom a, .case-study__toc a, .case-study__section blockquote a, .score-links a, .score-cta a { display: inline-block; min-height: 24px; align-content: center; }
+.case-contact__actions > a { min-height: 24px; }

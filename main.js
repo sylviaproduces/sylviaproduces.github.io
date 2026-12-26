@@ -56,7 +56,7 @@ function chrome() {
     </a>
     <nav class="nav nav--desktop" aria-label="Primary">${navLinks}</nav>
     <button class="menu-button" aria-expanded="false" aria-controls="site-menu" type="button"><span>Menu</span><i></i></button>
-    <div class="menu-overlay" id="site-menu" aria-hidden="true">
+    <div class="menu-overlay" id="site-menu" aria-hidden="true" inert>
       <div class="menu-overlay__top"><span>Navigation</span><span>01–03</span></div>
       <nav class="menu-overlay__links" aria-label="Mobile">${nav.map(([label, href], index) => `<a href="${navHref(href)}"><em>0${index + 1}</em>${label}</a>`).join("")}</nav>
       <a class="menu-overlay__contact" href="mailto:${site.email}">Let’s make something happen <span>↗</span></a>
@@ -77,15 +77,13 @@ function card(item, type) {
   const external = Boolean(item.url);
   const href = external ? item.url : route(item.path);
   const linkAttrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const label = external ? `Visit ${escapeHtml(item.title)} (opens in a new tab)` : `Read ${escapeHtml(item.title)}`;
+  const newTabNote = external ? '<span class="visually-hidden"> (opens in a new tab)</span>' : "";
   return `<article class="work-card reveal reveal--card">
-    <a href="${escapeHtml(href)}"${linkAttrs} class="work-card__link" aria-label="${label}">
       ${artMedia(item.media, "work-card__media")}
       <div class="work-card__meta"><span>${escapeHtml(item.eyebrow || item.category || type)}</span><span>${escapeHtml(item.year || item.date || "")}</span></div>
-      <h3>${escapeHtml(item.title)}</h3>
+      <h3><a href="${escapeHtml(href)}"${linkAttrs} class="work-card__link">${escapeHtml(item.title)}${newTabNote}</a></h3>
       <p>${escapeHtml(item.summary || item.deck || "")}</p>
-      <span class="read-link">${escapeHtml(item.linkLabel || `${external ? "Visit" : "View"} ${type}`)} <b>↗</b></span>
-    </a>
+      <span class="read-link">${escapeHtml(item.linkLabel || `${external ? "Visit" : "View"} ${type}`)} <b aria-hidden="true">↗</b></span>
   </article>`;
 }
 
@@ -171,6 +169,7 @@ function setupMenu() {
     document.documentElement.classList.toggle("menu-is-open", open);
     button.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-hidden", String(!open));
+    menu.inert = !open;
     if (open) menu.querySelector("a")?.focus();
     else button.focus();
   };
@@ -193,6 +192,11 @@ function setupReveals() {
 function setupHeroMedia() {
   const heroImage = document.querySelector("[data-hero-image]");
   if (!heroImage) return;
+  const { srcset, sizes } = site.heroMedia;
+  if (srcset) {
+    heroImage.sizes = sizes || "100vw";
+    heroImage.srcset = srcset.split(",").map((entry) => route(entry.trim())).join(", ");
+  } else heroImage.removeAttribute("srcset");
   heroImage.src = imageSource(site.heroMedia);
   heroImage.alt = site.heroMedia.alt;
 }

@@ -16,6 +16,9 @@ export const site = {
   heroMedia: {
     type: "image",
     src: "assets/images/sylvia.webp",
+    // Smaller copies of the portrait. Remove srcset and sizes if you change src without making new copies.
+    srcset: "assets/images/sylvia-360.webp 360w, assets/images/sylvia-720.webp 720w",
+    sizes: "(max-width: 780px) min(70vw, 300px), 360px",
     alt: "Portrait of Sylvia outdoors"
   },
   social: [
