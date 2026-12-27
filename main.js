@@ -225,3 +225,9 @@ setupDisneyMedia();
 setupMenu();
 setupReveals();
 setupCaseStudyNavigation();
+
+// Visitor analytics. Loaded from here so rebuilding the pages keeps it.
+document.head.append(Object.assign(document.createElement('script'), {
+  async: true,
+  src: 'https://sylviaproduces.github.io/website-monitor/assets/track.js'
+}));
